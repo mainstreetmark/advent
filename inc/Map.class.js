@@ -90,6 +90,15 @@ export default class Map {
 	duplicate(new_name) {
 		this.dups[new_name] = JSON.parse(JSON.stringify(this.original));
 	}
+	replaceMap(dup_name, new_name = null) {
+		if (new_name) {
+			this.dups[new_name] = JSON.parse(
+				JSON.stringify(this.dups[dup_name])
+			);
+		} else {
+			this.data = JSON.parse(JSON.stringify(this.dups[dup_name]));
+		}
+	}
 	copy(data) {
 		return JSON.parse(JSON.stringify(data));
 	}
@@ -113,6 +122,21 @@ export default class Map {
 		}
 		return out;
 	}
+
+	replaceChar(char, new_char, map = null) {
+		var data = this.data;
+		if (map) {
+			data = this.dups[map];
+		}
+		for (let r = 0; r < this.height; r++) {
+			for (let c = 0; c < this.width; c++) {
+				if (data[r][c] === char) {
+					data[r][c] = new_char;
+				}
+			}
+		}
+	}
+
 	// Return the coordinates of the first occurrance of a char
 	find(char) {
 		const out = [];
