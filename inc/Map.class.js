@@ -10,6 +10,7 @@ const MAXCACHE = 10000;
 export default class Map {
 	width;
 	height;
+	dups = [];
 	// North, East, South, West
 	NEWS = [
 		[-1, 0],
@@ -35,10 +36,10 @@ export default class Map {
 			this.width = this.data[0].length;
 			this.height = this.data.length;
 		} else if (typeof arg1 === "string") {
-			const filename = arg1;
-			const __dirname = fileURLToPath(dirname(import.meta.url));
-			var datafile = __dirname + "/" + filename;
-			console.log("\n---\n", datafile);
+			const datafile = arg1;
+			// const __dirname = fileURLToPath(dirname(import.meta.url));
+			// var datafile = __dirname + "/" + filename;
+			// console.log("\n---\n", datafile);
 
 			this.data = fs
 				.readFileSync(datafile, "utf8")
@@ -48,7 +49,7 @@ export default class Map {
 			this.original = this.copy(this.data);
 			this.width = this.data[0].length;
 			this.height = this.data.length;
-			console.log(`${filename} loaded.`, this.width, this.height);
+			console.log(`${datafile} loaded.`, this.width, this.height);
 		} else {
 			this.width = arg1;
 			this.height = arg2;
@@ -61,14 +62,18 @@ export default class Map {
 		}
 	}
 
-	print(title = "") {
+	print(title = "", map = null) {
+		var data = this.data;
+		if (map) {
+			data = this.dups[map];
+		}
 		if (title)
 			console.log(
 				`\n ${title.toUpperCase()}`,
 				`\n${"-".repeat(this.width)}`
 			);
 
-		console.log(this.data.map((row) => row.join("")).join("\n"));
+		console.log(data.map((row) => row.join("")).join("\n"));
 		console.log(" ");
 	}
 	// Draw a temporary marker at a specific location and print it.
@@ -82,7 +87,9 @@ export default class Map {
 	reset() {
 		this.data = this.copy(this.original);
 	}
-
+	duplicate(new_name) {
+		this.dups[new_name] = JSON.parse(JSON.stringify(this.original));
+	}
 	copy(data) {
 		return JSON.parse(JSON.stringify(data));
 	}
@@ -120,13 +127,17 @@ export default class Map {
 	}
 
 	// Returns an array of coordinates of all occurrances of a char (or array of chars);
-	findAll(chars) {
+	findAll(chars, map = null) {
+		var data = this.data;
+		if (map) {
+			data = this.dups[map];
+		}
 		if (typeof chars == "string") chars = [chars];
 		const out = [];
 		for (var char of chars) {
 			for (let r = 0; r < this.height; r++) {
 				for (let c = 0; c < this.width; c++) {
-					if (this.data[r][c] === char) {
+					if (data[r][c] === char) {
 						out.push([r, c]);
 					}
 				}
@@ -136,10 +147,14 @@ export default class Map {
 	}
 
 	// Set a value at a given coordinate
-	set([r, c], char) {
+	set([r, c], char, map = null) {
+		var data = this.data;
+		if (map) {
+			data = this.dups[map];
+		}
 		if (r >= 0 && r < this.height && c >= 0 && c < this.width) {
 			// console.log("\tSet>", r, c, char);
-			this.data[r][c] = char;
+			data[r][c] = char;
 			return true;
 		}
 		return false;

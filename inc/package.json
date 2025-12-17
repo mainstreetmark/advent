@@ -1,4 +1,6 @@
 {
-	"type": "module"
+	"type": "module",
+	"dependencies": {
+		"fast-astar": "^1.0.6"
+	}
 }
-
