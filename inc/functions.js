@@ -10,7 +10,15 @@ export function split_string(str, parse_numbers = false) {
 
 export function transpose_array(arr) {
 	// transpose array
-	return arr[0].map((_, i) => arr.map((row) => row[i]));
+	let result = [];
+	for (let i = 0; i < arr[0].length; i++) {
+		let row = [];
+		for (let j = 0; j < arr.length; j++) {
+			row.push(arr[j][i]);
+		}
+		result.push(row);
+	}
+	return result;
 }
 
 export function remove_index(arr, index) {
