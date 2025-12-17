@@ -51,7 +51,8 @@ function Go() {
 		var removed = map.findAll("x", "output").length;
 		total += removed;
 		map.replaceChar("x", ".", "output");
-		map.replaceMap("output");
+		map.reset("output");
+		round++;
 		map.print("Output-" + round);
 	} while (removed > 0);
 	console.log(">>", total);
