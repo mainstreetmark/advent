@@ -100,7 +100,15 @@ export default class Map {
 				`\n${"-".repeat(this.width)}`
 			);
 
-		console.log(data.map((row) => row.join("")).join("\n"));
+		// remove all cells from the map that equal 0 and repalce with space
+		// data = data.map((row) => row.map((cell) => (cell == 0 ? " " : cell)));
+		console.log(
+			data
+				.map((row) =>
+					row.map((cell) => (cell == 0 ? " " : cell)).join("")
+				)
+				.join("\n")
+		);
 		console.log(" ");
 	}
 	/**
